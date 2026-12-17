@@ -17,8 +17,9 @@
 PANDOC      ?= pandoc
 SRC_DIR     := ../content/momentum/manuals
 # PDF-only manuals: Markdown sources here get a PDF like any other manual but
-# are NOT rendered online (the site only serves pages under content/).
-PRIV_DIR    := private
+# are NOT rendered online (the site skips the dot-prefixed paths of the
+# momentum-docs submodule).
+PRIV_DIR    := ../content/momentum/.private/manuals
 TEMPLATE    := templates/bird-manual.typ
 SHARED_META := templates/metadata.yaml
 BUILD_DIR   := build
