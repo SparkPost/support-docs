@@ -18,9 +18,10 @@ content/momentum/manuals/*.md   ──► online pages (Next.js site)
 One manual = one Markdown file = one online page = one PDF. There is a single
 source of truth; the PDF is a build artifact.
 
-Exception: manuals under `private/` in this directory are **PDF-only** — they
-get a branded PDF like any other manual but are never rendered online (the
-site only serves pages under `content/`).
+Exception: manuals under `content/momentum/.private/manuals/` (in the
+momentum-docs submodule) are **PDF-only** — they get a branded PDF like any
+other manual but are never rendered online (the site skips paths whose names
+start with a dot).
 
 ## Toolchain
 
@@ -77,7 +78,7 @@ rebuilds **all** manuals when a shared input changes (the template,
 | Path | Purpose |
 | --- | --- |
 | `../content/momentum/manuals/*.md` | Manual sources (also served online) |
-| `private/*.md` | PDF-only manual sources (never served online) |
+| `../content/momentum/.private/manuals/*.md` | PDF-only manual sources (never served online) |
 | `templates/bird-manual.typ` | Pandoc→Typst template with the Bird-branded cover, header/footer, and styling |
 | `templates/metadata.yaml` | Brand/layout defaults shared by every manual |
 | `assets/` | Logo and (optional) brand fonts |
@@ -124,8 +125,10 @@ date: "June 2026"
      not nested inside a list item or blockquote (Typst cannot start a new page
      inside a container, and the build will error). If a wide table belongs
      under a step, lift it out to its own paragraph.
-   - **PDF-only manuals**: save the `.md` under `pdf-build/private/` instead
-     of `content/momentum/manuals/`, and skip step 2.
+   - **PDF-only manuals**: save the `.md` under
+     `content/momentum/.private/manuals/` instead of
+     `content/momentum/manuals/`, link the online pages by full URL, and skip
+     step 2.
 2. Add the page to the menu: a sub-item under the **Online manuals** node in
    `content/momentum/navigation.yml`, and a link in
    `content/momentum/manuals/index.md`.
