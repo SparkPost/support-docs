@@ -25,7 +25,7 @@ Each row shows the template's name, with its ID below. The part that matches you
 
 ![Three templates that match welcome, with the matching part of each name and ID highlighted](media/searching-templates/templates-search-results.png)
 
-If the search box cannot read your search, a message above the box tells you what to fix. For example, `welcome AND` shows `AND needs a term after it`.
+If the search box cannot read your search, a message above the box tells you what to fix. For example, `nmae:welcome` shows `unknown field nmae; did you mean name?`.
 
 ## Filter by status
 
@@ -166,4 +166,4 @@ A word with no field in front of it searches `name`, `id` and `description`, and
 
 ## Search with the API
 
-The search box sends your text to the Templates API unchanged, so a search that works here also works in the API. See [Search](https://developers.sparkpost.com/api/search/) in the API reference.
+The search box uses the Templates API, so a complete search that works here also works in the API. See [Search](https://developers.sparkpost.com/api/search/) in the API reference.
