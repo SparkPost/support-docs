@@ -82,7 +82,7 @@ PDFS := $(foreach src,$(SOURCES) $(PRIV_SOURCES),$(call pdf_for,$(src)))
 # Shared inputs every PDF depends on. Listing the logos, fonts, and the Makefile
 # itself means `make` rebuilds when any of them change -- no manual `clean`.
 ASSETS  := $(wildcard assets/*.svg) $(wildcard $(FONT_DIR)/*.ttf)
-DEPS    := $(TEMPLATE) $(SHARED_META) $(ASSETS) $(MAKEFILE_LIST)
+DEPS    := $(TEMPLATE) $(SHARED_META) $(ASSETS) anchors.awk $(MAKEFILE_LIST)
 
 .PHONY: all list clean
 all: $(PDFS)
@@ -97,9 +97,12 @@ TYP = $(basename $(notdir $<)).typ
 #
 # `-tex_math_dollars`: disable $...$ math parsing so literal shell/config vars
 # like $NGINX_ROOT or $PATH in prose and tables are never treated as math.
+#
+# anchors.awk: a section anchor written as an <a name> line above its heading
+# becomes the heading's identifier, so links to it work in the PDF.
 # Canned recipe shared by every manual rule generated below.
 define BUILD_PDF
-$(PANDOC) "$<" \
+awk -f anchors.awk "$<" | $(PANDOC) \
   --from=markdown-tex_math_dollars \
   --to=typst \
   --template=$(TEMPLATE) \
