@@ -28,8 +28,11 @@ FONT_DIR    := assets/fonts
 # reproducible without any system font install.
 export TYPST_FONT_PATHS := $(FONT_DIR)
 
-# Every top-level Markdown file is a manual, except the section landing page.
-SOURCES      := $(filter-out $(SRC_DIR)/index.md,$(wildcard $(SRC_DIR)/*.md))
+# Every top-level Markdown file is a manual, except the pages that only point
+# to other manuals: the section landing page and, from 5.4 on, the
+# installation page.
+POINTERS     := index.md installation-manual.md
+SOURCES      := $(filter-out $(addprefix $(SRC_DIR)/,$(POINTERS)),$(wildcard $(SRC_DIR)/*.md))
 PRIV_SOURCES := $(wildcard $(PRIV_DIR)/*.md)
 
 # Without the momentum-docs submodule, SRC_DIR holds no manuals and only the
@@ -54,6 +57,11 @@ endif
 # When adding a new manual, add its slug -> suffix entry here; a slug with no
 # entry (or no version) falls back to <slug>.pdf.
 PDF_SUFFIX_installation-manual              := Installation
+PDF_SUFFIX_quickstart                       := Quickstart
+PDF_SUFFIX_installing-single-mta            := Installing_Single_MTA
+PDF_SUFFIX_installing-cluster               := Installing_Cluster
+PDF_SUFFIX_installing-cluster-ansible       := Installing_Cluster_Ansible
+PDF_SUFFIX_supported-platforms              := Supported_Platforms
 PDF_SUFFIX_upgrade-manual                   := Upgrade
 PDF_SUFFIX_enabling-apis-message-generation := Enabling_TransAPI-MsgGen
 PDF_SUFFIX_enabling-webhooks                := Enabling_Webhooks
@@ -74,7 +82,7 @@ PDFS := $(foreach src,$(SOURCES) $(PRIV_SOURCES),$(call pdf_for,$(src)))
 # Shared inputs every PDF depends on. Listing the logos, fonts, and the Makefile
 # itself means `make` rebuilds when any of them change -- no manual `clean`.
 ASSETS  := $(wildcard assets/*.svg) $(wildcard $(FONT_DIR)/*.ttf)
-DEPS    := $(TEMPLATE) $(SHARED_META) $(ASSETS) $(MAKEFILE_LIST)
+DEPS    := $(TEMPLATE) $(SHARED_META) $(ASSETS) anchors.awk $(MAKEFILE_LIST)
 
 .PHONY: all list clean
 all: $(PDFS)
@@ -89,9 +97,12 @@ TYP = $(basename $(notdir $<)).typ
 #
 # `-tex_math_dollars`: disable $...$ math parsing so literal shell/config vars
 # like $NGINX_ROOT or $PATH in prose and tables are never treated as math.
+#
+# anchors.awk: a section anchor written as an <a name> line above its heading
+# becomes the heading's identifier, so links to it work in the PDF.
 # Canned recipe shared by every manual rule generated below.
 define BUILD_PDF
-$(PANDOC) "$<" \
+awk -f anchors.awk "$<" | $(PANDOC) \
   --from=markdown-tex_math_dollars \
   --to=typst \
   --template=$(TEMPLATE) \
