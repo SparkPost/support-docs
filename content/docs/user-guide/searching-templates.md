@@ -25,7 +25,7 @@ Each row shows the template's name, with its ID below. The part that matches you
 
 ![Three templates that match welcome, with the matching part of each name and ID highlighted](media/searching-templates/templates-search-results.png)
 
-If the search box cannot read your search, a message below the box tells you what to fix. For example, `welcome AND` shows `AND needs a term after it`.
+If the search box cannot read your search, a message above the box tells you what to fix. For example, `welcome AND` shows `AND needs a term after it`.
 
 ## Filter by status
 
@@ -127,7 +127,15 @@ A search is one or more words and filters, separated by spaces. A filter is a fi
 
 Write `AND`, `OR` and `NOT` in capitals. In lowercase, they are ordinary words. When you mix `OR` with other terms, put the `OR` part in parentheses to make the grouping clear.
 
-Put a value in double quotes when it has a space, or one of the characters `"`, `\`, `(`, `)` and `:`. In a filter, also quote a value that has `,`, `<`, `>`, `*`, `?`, `/` or `..`, such as `name:"a/b test"`. Quote a word that starts with `-`, `.` or `,`, such as `".com"`.
+Put text in double quotes when:
+
+* it has a space, or one of the characters `"`, `\`, `(`, `)` and `:`
+* it is a filter value that has `,`, `<`, `>`, `*`, `?`, `/` or `..`, or starts with `~`, such as `name:"a/b test"`
+* it is a word that starts with `-`, `.` or `,`, or ends with `,`, such as `".com"`
+* it is the word `AND`, `OR` or `NOT` in capitals, such as `name:"AND"`
+* it is the filter value `null`, such as `name:"null"`. Without quotes, `null` means that the field has no value
+
+Inside the quotes, write `\"` for a double quote and `\\` for a backslash. For example, `name:"Say \"Hi\""` finds `Say "Hi"`.
 
 Quotes keep words together. They do not make a search exact:
 
