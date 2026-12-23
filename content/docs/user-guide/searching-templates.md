@@ -127,7 +127,7 @@ A search is one or more words and filters, separated by spaces. A filter is a fi
 
 Write `AND`, `OR` and `NOT` in capitals. In lowercase, they are ordinary words. When you mix `OR` with other terms, put the `OR` part in parentheses to make the grouping clear.
 
-Put a value in double quotes when it has a space, or one of the characters `"`, `\`, `(`, `)` and `:`.
+Put a value in double quotes when it has a space, or one of the characters `"`, `\`, `(`, `)` and `:`. In a filter, also quote a value that has `,`, `<`, `>`, `*`, `?`, `/` or `..`, such as `name:"a/b test"`. Quote a word that starts with `-`, `.` or `,`, such as `".com"`.
 
 Quotes keep words together. They do not make a search exact:
 
