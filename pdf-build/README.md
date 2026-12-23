@@ -38,7 +38,7 @@ brew install pandoc typst        # macOS
 cd pdf-build
 make            # build every manual into build/
 make list       # show what would be built
-make build/Momentum_5.3_Installation.pdf   # build a single manual
+make build/Momentum_5.4_Upgrade.pdf        # build a single manual
 make clean      # remove generated PDFs
 ```
 
@@ -54,7 +54,12 @@ manual's historical suffix:
 
 | `.md` slug | PDF suffix |
 | --- | --- |
-| `installation-manual` | `Installation` |
+| `installation-manual` | `Installation` (5.3; from 5.4 on the page only points to the manuals below and has no PDF) |
+| `quickstart` | `Quickstart` |
+| `installing-single-mta` | `Installing_Single_MTA` |
+| `installing-cluster` | `Installing_Cluster` |
+| `installing-cluster-ansible` | `Installing_Cluster_Ansible` |
+| `supported-platforms` | `Supported_Platforms` |
 | `upgrade-manual` | `Upgrade` |
 | `enabling-apis-message-generation` | `Enabling_TransAPI-MsgGen` |
 | `enabling-webhooks` | `Enabling_Webhooks` |
